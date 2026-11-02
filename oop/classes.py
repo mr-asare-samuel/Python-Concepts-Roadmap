@@ -74,3 +74,43 @@ print(cir.perimeter)
 
 
 
+"""
+
+Inheritance: `class Dog(Animal):` means Dog IS-A Animal. Dog gets every
+field and method Animal has for free (name, years, origin, destination,
+get_info), without retyping any of it.
+
+Since Animal is a @dataclass, Dog needs @dataclass too if it wants to
+ADD its own field (breed) -- that's what generates Dog's __init__,
+accepting all of Animal's fields plus the new one. New fields with a
+default (breed: str = "Unknown") must come after the inherited fields,
+which is automatic here since Animal's fields have no defaults.
+
+Overriding get_info below is polymorphism: Dog provides its OWN version
+of a method Animal already defines. Code that calls `.get_info` doesn't
+need to know whether it has an Animal or a Dog -- each type answers in
+its own way. `super().get_info` inside the override calls Animal's
+original version first, so Dog's version builds on top of it instead of
+duplicating it.
+
+"""
+
+
+
+@dataclass
+class Dog(Animal):
+    breed: str = "Unknown"
+
+    @property
+    def get_info(self):
+        return f"{super().get_info} Woof! I'm a {self.breed}."
+
+    def bark(self):
+        return f"{self.name} says Woof!"
+
+
+rex = Dog("Rex", 2, "Ashville", "Nabraska", breed="Labrador")
+print(rex.get_info)
+print(rex.bark())
+print(isinstance(rex, Animal))   # True -- a Dog IS an Animal
+print(isinstance(dog, Dog))      # False -- but not every Animal is a Dog
