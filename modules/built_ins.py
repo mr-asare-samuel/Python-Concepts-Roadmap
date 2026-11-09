@@ -1,4 +1,10 @@
 
+# A tour of Python's standard library: sys, os, math, datetime, random, re,
+# itertools up top, followed by a grab-bag of other built-in modules worth
+# knowing (json, collections, functools, pathlib, copy, heapq/bisect,
+# statistics, csv, logging, argparse, typing, dataclasses, enum, uuid,
+# hashlib, secrets, subprocess, concurrency, unittest, urllib, sqlite3).
+
 # ============================================================
 # sys: the interpreter
 # ============================================================
