@@ -19,3 +19,6 @@ print([w.upper() for w in ["ama", "kofi"]])      # ['AMA', 'KOFI']
 
 
 # if/else goes at the FRONT
+
+print([n if n % 2 == 0 else -n for n in nums])    # [-1, 2, -3, 4, -5, 6]
+print(["even" if n % 2 == 0 else "odd" for n in nums])  # ['odd', 'even', 'odd', 'even', 'odd', 'even']
