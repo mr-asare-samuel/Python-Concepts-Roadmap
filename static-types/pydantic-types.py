@@ -33,6 +33,10 @@ print(user.model_dump())
 print(user.model_dump_json())
 
 
+value = 3;
+value = "wewe"
+
+
 """
 
 Two useful methods:
