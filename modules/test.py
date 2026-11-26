@@ -11,7 +11,7 @@ print(unique)
 print("   ")
 
 # defaultdict(list): group values by key without checking for the key first
-items: list[tuples[str, int]] = [('a', 1), ('b', 3),('c', 4), ('a', 6), ('a', 11), ('b', 9)]
+items: list[tuple[str, int]] = [('a', 1), ('b', 3),('c', 4), ('a', 6), ('a', 11), ('b', 9)]
 
 dd: defaultdict[str, list] = defaultdict(list)
 
